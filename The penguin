@@ -1,0 +1,24 @@
+import math
+
+def advanced_calculator():
+    print("Welcome to the Advanced Calculator!")
+    print("Available operations: +, -, *, /, %, ** (power)")
+    print("Extra functions: sqrt(x), sin(x), cos(x), tan(x), log(x), exp(x)")
+    print("Type 'exit' to quit.\n")
+
+    while True:
+        expression = input("Enter calculation (e.g., sqrt(16), 5 * 3): ")
+
+        if expression.lower() == "exit":
+            print("Goodbye!")
+            break
+
+        try:
+            # Evaluate the expression with math functions available
+            result = eval(expression, {"__builtins__": None}, math.__dict__)
+            print(f"Result: {result}\n")
+        except Exception as e:
+            print(f"Error: {e}\n")
+
+# Run the calculator
+advanced_calculator()
